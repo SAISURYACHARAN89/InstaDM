@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>InstaAI Leads</title>
+    <style>
+      :root {
+        --border: color-mix(in srgb, CanvasText 14%, transparent);
+        --muted: color-mix(in srgb, CanvasText 68%, transparent);
+        --muted2: color-mix(in srgb, CanvasText 55%, transparent);
+        --cardBg: color-mix(in srgb, Canvas 92%, CanvasText 8%);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 16px;
+        background: Canvas;
+        color: CanvasText;
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Helvetica,
+          Arial,
+          "Apple Color Emoji",
+          "Segoe UI Emoji";
+        line-height: 1.35;
+      }
+
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        background: Canvas;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(8px);
+      }
+
+      .titleRow {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: 0.2px;
+      }
+      .subtitle {
+        margin: 6px 0 0 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .updated {
+        color: var(--muted);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 14px 0 18px 0;
+      }
+
+      @media (min-width: 920px) {
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      .card {
+        background: var(--cardBg);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px;
+        min-height: 120px;
+      }
+
+      .cardHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 14px;
+      }
+
+      .count {
+        min-width: 28px;
+        text-align: center;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .leadList {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .lead {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px;
+        background: color-mix(in srgb, Canvas 90%, CanvasText 10%);
+      }
+
+      .leadTop {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .leadName {
+        min-width: 0;
+      }
+
+      .username {
+        display: inline-block;
+        font-weight: 650;
+        text-decoration: none;
+        color: LinkText;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .username:active,
+      .username:hover {
+        text-decoration: underline;
+      }
+
+      .openBtn {
+        flex: 0 0 auto;
+        text-decoration: none;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 6px 10px;
+        color: CanvasText;
+        background: Canvas;
+        font-size: 12px;
+      }
+
+      .badges {
+        margin-top: 6px;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .badge {
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 2px 8px;
+        font-size: 12px;
+        color: var(--muted);
+        background: Canvas;
+      }
+
+      .chips {
+        margin-top: 8px;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .chip {
+        border: 1px dashed var(--border);
+        border-radius: 999px;
+        padding: 2px 8px;
+        font-size: 12px;
+        color: var(--muted2);
+        background: Canvas;
+      }
+
+      .lastMsg {
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--muted);
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .empty {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .error {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px;
+        background: color-mix(in srgb, Canvas 90%, CanvasText 10%);
+        color: var(--muted);
+        font-size: 12px;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="titleRow">
+          <h1>InstaAI Leads</h1>
+          <div class="updated" id="updated">Loading…</div>
+        </div>
+        <p class="subtitle">Tap a username to open the Instagram chat.</p>
+      </header>
+
+      <main class="grid" id="grid">
+        <section class="card">
+          <div class="cardHeader">
+            <h2>Most likely to buy</h2>
+            <div class="count" id="countMost">0</div>
+          </div>
+          <ul class="leadList" id="listMost"></ul>
+          <p class="empty" id="emptyMost" style="display: none">
+            No users yet.
+          </p>
+        </section>
+
+        <section class="card">
+          <div class="cardHeader">
+            <h2>Interested (might buy soon)</h2>
+            <div class="count" id="countInt">0</div>
+          </div>
+          <ul class="leadList" id="listInt"></ul>
+          <p class="empty" id="emptyInt" style="display: none">No users yet.</p>
+        </section>
+
+        <section
+          class="card"
+          id="errorCard"
+          style="display: none; grid-column: 1 / -1"
+        >
+          <div class="cardHeader">
+            <h2>Error</h2>
+            <div class="count">!</div>
+          </div>
+          <div class="error" id="errorBox"></div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      const escapeHtml = (s) =>
+        String(s ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+
+      const truncate = (s, n) => {
+        const t = String(s ?? "")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (t.length <= n) return t;
+        return t.slice(0, Math.max(0, n - 1)) + "…";
+      };
+
+      const renderLead = (lead) => {
+        const username = lead.username
+          ? String(lead.username).startsWith("@")
+            ? String(lead.username)
+            : "@" + String(lead.username)
+          : "(unknown)";
+        const badges = [];
+        if (typeof lead.totalScore === "number")
+          badges.push("score " + lead.totalScore);
+        if (lead.stage) badges.push("stage " + lead.stage);
+
+        const signals = Array.isArray(lead.signals)
+          ? lead.signals.slice(0, 4)
+          : [];
+        const lastMsg = truncate(lead.lastUserMessage, 180);
+
+        return `\
+<li class="lead">\
+  <div class="leadTop">\
+    <div class="leadName">\
+      <a class="username" href="${escapeHtml(lead.chatUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(username)}</a>\
+      <div class="badges">${badges.map((b) => `<span class="badge">${escapeHtml(b)}</span>`).join("")}</div>\
+    </div>\
+    <a class="openBtn" href="${escapeHtml(lead.chatUrl)}" target="_blank" rel="noopener noreferrer">Open</a>\
+  </div>\
+  ${signals.length ? `<div class="chips">${signals.map((s) => `<span class="chip">${escapeHtml(s)}</span>`).join("")}</div>` : ""}\
+  ${lastMsg ? `<div class="lastMsg">${escapeHtml(lastMsg)}</div>` : ""}\
+</li>`;
+      };
+
+      const setText = (id, text) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+
+      const show = (id) => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = "";
+      };
+
+      const hide = (id) => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = "none";
+      };
+
+      const setList = (listId, emptyId, countId, leads) => {
+        const ul = document.getElementById(listId);
+        if (!ul) return;
+        const arr = Array.isArray(leads) ? leads : [];
+        ul.innerHTML = arr.map(renderLead).join("");
+        setText(countId, String(arr.length));
+        if (arr.length === 0) show(emptyId);
+        else hide(emptyId);
+      };
+
+      const showError = (msg) => {
+        show("errorCard");
+        const box = document.getElementById("errorBox");
+        if (box) box.textContent = msg;
+      };
+
+      const main = async () => {
+        try {
+          const res = await fetch("/api/leads", { cache: "no-store" });
+          const text = await res.text();
+          if (!res.ok) {
+            showError(text);
+            setText("updated", "Error");
+            return;
+          }
+
+          const data = JSON.parse(text);
+          setList("listMost", "emptyMost", "countMost", data.mostLikely);
+          setList("listInt", "emptyInt", "countInt", data.interested);
+
+          const updatedAt = data.updatedAt ? new Date(data.updatedAt) : null;
+          setText(
+            "updated",
+            updatedAt && !Number.isNaN(updatedAt.getTime())
+              ? "Updated: " + updatedAt.toLocaleString()
+              : "Updated",
+          );
+        } catch (e) {
+          showError(e && e.message ? e.message : String(e));
+          setText("updated", "Error");
+        }
+      };
+
+      main();
+    </script>
+  </body>
+</html>

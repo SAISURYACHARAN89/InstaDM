@@ -1,0 +1,9 @@
+{
+  "name": "instaai-dashboard-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Vercel-hosted frontend for InstaAI lead dashboard (proxies EC2 API).",
+  "engines": {
+    "node": ">=18"
+  }
+}
